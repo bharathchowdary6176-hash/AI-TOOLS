@@ -1,0 +1,301 @@
+export default function AromasRestaurantWebsite() {
+  const menuItems = [
+    {
+      name: 'Paneer Tikka',
+      price: '₹299',
+      image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=1200&auto=format&fit=crop'
+    },
+    {
+      name: 'Italian Pasta',
+      price: '₹349',
+      image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=1200&auto=format&fit=crop'
+    },
+    {
+      name: 'Grilled Chicken',
+      price: '₹499',
+      image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop'
+    },
+    {
+      name: 'Chocolate Dessert',
+      price: '₹199',
+      image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop'
+    }
+  ];
+
+  const gallery = [
+    'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200&auto=format&fit=crop'
+  ];
+
+  return (
+    <div className="bg-[#0f0f0f] text-white font-sans overflow-x-hidden">
+      {/* Hero Section */}
+      <section
+        className="min-h-screen bg-cover bg-center relative flex items-center justify-center"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1600&auto=format&fit=crop')"
+        }}
+      >
+        <div className="absolute inset-0 bg-black/70"></div>
+
+        <div className="relative z-10 text-center px-6 animate-pulse">
+          <h1 className="text-6xl md:text-8xl font-extrabold tracking-wide text-orange-400 drop-shadow-lg">
+            AROMAS
+          </h1>
+          <p className="mt-6 text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto leading-relaxed">
+            Experience luxury dining, elegant birthday celebration rooms, delicious cuisines,
+            and unforgettable ambience.
+          </p>
+
+          <div className="mt-10 flex flex-wrap gap-4 justify-center">
+            <a
+              href="#reservation"
+              className="bg-orange-500 hover:bg-orange-600 transition px-8 py-4 rounded-full text-lg font-semibold shadow-2xl"
+            >
+              Reserve Table
+            </a>
+
+            <a
+              href="#menu"
+              className="border border-white hover:bg-white hover:text-black transition px-8 py-4 rounded-full text-lg font-semibold"
+            >
+              Explore Menu
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Navbar */}
+      <nav className="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-gray-800">
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+          <h2 className="text-3xl font-bold text-orange-400">Aromas</h2>
+
+          <div className="hidden md:flex gap-8 text-lg">
+            <a href="#menu" className="hover:text-orange-400 transition">Menu</a>
+            <a href="#gallery" className="hover:text-orange-400 transition">Gallery</a>
+            <a href="#celebration" className="hover:text-orange-400 transition">Celebration Rooms</a>
+            <a href="#reservation" className="hover:text-orange-400 transition">Reservations</a>
+          </div>
+        </div>
+      </nav>
+
+      {/* About Section */}
+      <section className="py-24 px-6 bg-[#161616]">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <img
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1400&auto=format&fit=crop"
+              alt="restaurant"
+              className="rounded-3xl shadow-2xl hover:scale-105 transition duration-500"
+            />
+          </div>
+
+          <div>
+            <h2 className="text-5xl font-bold text-orange-400 mb-6">Luxury Dining Experience</h2>
+            <p className="text-gray-300 text-lg leading-relaxed">
+              Aromas Restaurant offers a premium dining atmosphere with warm lighting,
+              modern interiors, relaxing music, and world-class cuisines. Whether it's a
+              romantic dinner, family gathering, or birthday celebration, we create
+              unforgettable moments with elegance and comfort.
+            </p>
+
+            <div className="grid grid-cols-2 gap-6 mt-10">
+              <div className="bg-black/40 p-6 rounded-2xl border border-gray-700 hover:border-orange-400 transition">
+                <h3 className="text-4xl font-bold text-orange-400">10+</h3>
+                <p className="text-gray-300 mt-2">Celebration Rooms</p>
+              </div>
+
+              <div className="bg-black/40 p-6 rounded-2xl border border-gray-700 hover:border-orange-400 transition">
+                <h3 className="text-4xl font-bold text-orange-400">50+</h3>
+                <p className="text-gray-300 mt-2">Delicious Dishes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Menu Section */}
+      <section id="menu" className="py-24 px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-5xl font-bold text-orange-400">Signature Menu</h2>
+          <p className="text-gray-400 mt-4 text-lg">
+            Taste the finest dishes prepared by expert chefs.
+          </p>
+        </div>
+
+        <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {menuItems.map((item, index) => (
+            <div
+              key={index}
+              className="bg-[#1b1b1b] rounded-3xl overflow-hidden shadow-2xl hover:-translate-y-3 transition duration-500 border border-gray-800"
+            >
+              <img src={item.image} alt={item.name} className="h-64 w-full object-cover" />
+
+              <div className="p-6">
+                <h3 className="text-2xl font-bold">{item.name}</h3>
+                <p className="text-orange-400 text-xl mt-2">{item.price}</p>
+
+                <button className="mt-5 w-full bg-orange-500 hover:bg-orange-600 transition py-3 rounded-xl text-lg font-semibold">
+                  Order Now
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section id="gallery" className="py-24 px-6 bg-[#161616]">
+        <div className="text-center mb-16">
+          <h2 className="text-5xl font-bold text-orange-400">Food Gallery</h2>
+          <p className="text-gray-400 mt-4 text-lg">
+            Discover our beautiful ambience and delicious dishes.
+          </p>
+        </div>
+
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {gallery.map((img, index) => (
+            <div key={index} className="overflow-hidden rounded-3xl group shadow-2xl">
+              <img
+                src={img}
+                alt="gallery"
+                className="h-80 w-full object-cover group-hover:scale-110 transition duration-700"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Celebration Rooms */}
+      <section id="celebration" className="py-24 px-6">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+          <div>
+            <h2 className="text-5xl font-bold text-orange-400 mb-6">
+              Birthday Celebration Rooms
+            </h2>
+
+            <p className="text-gray-300 text-lg leading-relaxed">
+              Celebrate your special moments in our premium private rooms featuring elegant
+              decorations, soft ambient lighting, luxury seating, music systems, and custom
+              birthday arrangements.
+            </p>
+
+            <ul className="mt-8 space-y-4 text-lg text-gray-300">
+              <li>✨ Premium Interior Design</li>
+              <li>🎂 Birthday Decoration Setup</li>
+              <li>🎵 Live Music & Sound System</li>
+              <li>🍽️ Private Dining Experience</li>
+              <li>📸 Instagram-Worthy Ambience</li>
+            </ul>
+          </div>
+
+          <div>
+            <img
+              src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?q=80&w=1400&auto=format&fit=crop"
+              alt="celebration room"
+              className="rounded-3xl shadow-2xl hover:scale-105 transition duration-500"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Reservation Section */}
+      <section id="reservation" className="py-24 px-6 bg-[#161616]">
+        <div className="max-w-4xl mx-auto bg-black/40 rounded-[40px] p-10 border border-gray-700 shadow-2xl">
+          <div className="text-center mb-10">
+            <h2 className="text-5xl font-bold text-orange-400">Online Reservations</h2>
+            <p className="text-gray-400 mt-4 text-lg">
+              Book your table and celebration room online.
+            </p>
+          </div>
+
+          <form className="grid md:grid-cols-2 gap-6">
+            <input
+              type="text"
+              placeholder="Full Name"
+              className="bg-[#222] border border-gray-700 p-4 rounded-xl outline-none focus:border-orange-400"
+            />
+
+            <input
+              type="email"
+              placeholder="Email Address"
+              className="bg-[#222] border border-gray-700 p-4 rounded-xl outline-none focus:border-orange-400"
+            />
+
+            <input
+              type="date"
+              className="bg-[#222] border border-gray-700 p-4 rounded-xl outline-none focus:border-orange-400"
+            />
+
+            <input
+              type="time"
+              className="bg-[#222] border border-gray-700 p-4 rounded-xl outline-none focus:border-orange-400"
+            />
+
+            <select className="bg-[#222] border border-gray-700 p-4 rounded-xl outline-none focus:border-orange-400">
+              <option>Select Guests</option>
+              <option>2 Guests</option>
+              <option>4 Guests</option>
+              <option>6 Guests</option>
+              <option>10+ Guests</option>
+            </select>
+
+            <select className="bg-[#222] border border-gray-700 p-4 rounded-xl outline-none focus:border-orange-400">
+              <option>Choose Room</option>
+              <option>Family Dining</option>
+              <option>Birthday Celebration Room</option>
+              <option>Private Luxury Room</option>
+            </select>
+
+            <textarea
+              placeholder="Special Requests"
+              rows="5"
+              className="md:col-span-2 bg-[#222] border border-gray-700 p-4 rounded-xl outline-none focus:border-orange-400"
+            ></textarea>
+
+            <button className="md:col-span-2 bg-orange-500 hover:bg-orange-600 transition py-4 rounded-xl text-xl font-bold shadow-lg">
+              Confirm Reservation
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black py-10 px-6 border-t border-gray-800">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-10">
+          <div>
+            <h2 className="text-3xl font-bold text-orange-400">Aromas</h2>
+            <p className="text-gray-400 mt-4 leading-relaxed">
+              Luxury restaurant experience with elegant ambience, premium cuisine,
+              celebration rooms, and online reservations.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-semibold mb-4">Quick Links</h3>
+            <ul className="space-y-3 text-gray-400">
+              <li><a href="#menu" className="hover:text-orange-400">Menu</a></li>
+              <li><a href="#gallery" className="hover:text-orange-400">Gallery</a></li>
+              <li><a href="#celebration" className="hover:text-orange-400">Celebration Rooms</a></li>
+              <li><a href="#reservation" className="hover:text-orange-400">Reservations</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-semibold mb-4">Contact</h3>
+            <p className="text-gray-400">📍 Aromas Restaurant, India</p>
+            <p className="text-gray-400 mt-2">📞 +91 98765 43210</p>
+            <p className="text-gray-400 mt-2">✉️ reservations@aromas.com</p>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-800 mt-10 pt-6 text-center text-gray-500">
+          © 2026 Aromas Restaurant. All rights reserved.
+        </div>
+      </footer>
+    </div>
+  );
+}
