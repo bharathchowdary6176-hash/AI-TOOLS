@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenLeaf Organic Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4fff4;
+    color:#1f3d1f;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#ffffff;
+    position:fixed;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:800;
+    color:#2e8b57;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#1f3d1f;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#2e8b57;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+    url('https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1400&auto=format&fit=crop') center/cover;
+    display:flex;
+    align-items:center;
+    padding:0 8%;
+    color:white;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.hero h1{
+    font-size:65px;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#8fff8f;
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.btn{
+    padding:15px 35px;
+    border:none;
+    background:#2e8b57;
+    color:white;
+    font-size:16px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.btn:hover{
+    background:#1f6d43;
+    transform:scale(1.05);
+}
+
+/* GENERAL */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:42px;
+    color:#2e8b57;
+}
+
+.section-title p{
+    color:#4c704c;
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.feature-box{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.feature-box:hover{
+    transform:translateY(-10px);
+}
+
+.feature-box h3{
+    margin:20px 0;
+    color:#2e8b57;
+}
+
+/* CATEGORIES */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+.category-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.category-card:hover{
+    transform:scale(1.04);
+}
+
+.category-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.category-info{
+    padding:20px;
+    text-align:center;
+}
+
+.category-info h3{
+    color:#2e8b57;
+}
+
+/* PRODUCTS */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.product-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+}
+
+.product-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:20px;
+}
+
+.product-info h3{
+    color:#2e8b57;
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:22px;
+    font-weight:700;
+    margin:15px 0;
+}
+
+/* DELIVERY */
+
+.delivery{
+    background:#2e8b57;
+    color:white;
+    border-radius:30px;
+    text-align:center;
+    padding:70px 40px;
+}
+
+.delivery h2{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.delivery p{
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* HEALTH SECTION */
+
+.health{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.health-box{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.health-box h3{
+    color:#2e8b57;
+    margin:15px 0;
+}
+
+/* TESTIMONIAL */
+
+.testimonial{
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?q=80&w=1400&auto=format&fit=crop') center/cover;
+    color:white;
+    padding:100px 8%;
+    text-align:center;
+    border-radius:30px;
+}
+
+.testimonial h2{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.testimonial span{
+    color:#8fff8f;
+}
+
+/* FOOTER */
+
+footer{
+    background:#1f3d1f;
+    color:#d8ffd8;
+    text-align:center;
+    padding:30px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero h1{
+    font-size:42px;
+}
+
+nav ul{
+    display:none;
+}
+
+.delivery h2,
+.testimonial h2{
+    font-size:35px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">GreenLeaf</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Products</a></li>
+<li><a href="#">Categories</a></li>
+<li><a href="#">Delivery</a></li>
+<li><a href="#">Health Care</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>100% <span>Organic</span> & Healthy Products</h1>
+
+<p>
+Discover premium organic vegetables, fruits, health care products,
+natural oils, herbal items and eco-friendly groceries directly from farms.
+Healthy life starts with GreenLeaf Organic Store.
+</p>
+
+<button class="btn">Shop Now</button>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section>
+
+<div class="section-title">
+<h2>Why Choose Us</h2>
+<p>Natural products with premium quality</p>
+</div>
+
+<div class="features">
+
+<div class="feature-box">
+<h3>Farm Fresh Products</h3>
+<p>Fresh organic vegetables and fruits directly from healthy farms.</p>
+</div>
+
+<div class="feature-box">
+<h3>100% Natural</h3>
+<p>No chemicals, no preservatives and no harmful ingredients.</p>
+</div>
+
+<div class="feature-box">
+<h3>Fast Delivery</h3>
+<p>Quick home delivery with safe and eco-friendly packaging.</p>
+</div>
+
+<div class="feature-box">
+<h3>Health Care Products</h3>
+<p>Premium herbal oils, organic supplements and wellness products.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section>
+
+<div class="section-title">
+<h2>Product Categories</h2>
+<p>Explore our organic collections</p>
+</div>
+
+<div class="categories">
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?q=80&w=900&auto=format&fit=crop">
+<div class="category-info">
+<h3>Organic Vegetables</h3>
+</div>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?q=80&w=900&auto=format&fit=crop">
+<div class="category-info">
+<h3>Fresh Fruits</h3>
+</div>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=900&auto=format&fit=crop">
+<div class="category-info">
+<h3>Health Care</h3>
+</div>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?q=80&w=900&auto=format&fit=crop">
+<div class="category-info">
+<h3>Organic Oils</h3>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- PREMIUM PRODUCTS -->
+
+<section>
+
+<div class="section-title">
+<h2>Premium Organic Products</h2>
+<p>Best-selling healthy products</p>
+</div>
+
+<div class="products">
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=900&auto=format&fit=crop">
+
+<div class="product-info">
+<h3>Organic Vegetables Pack</h3>
+<p>Healthy and farm-fresh vegetables.</p>
+<div class="price">₹499</div>
+<button class="btn">Buy Now</button>
+</div>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1573246123716-6b1782bfc499?q=80&w=900&auto=format&fit=crop">
+
+<div class="product-info">
+<h3>Natural Honey</h3>
+<p>Pure organic honey with natural sweetness.</p>
+<div class="price">₹349</div>
+<button class="btn">Buy Now</button>
+</div>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?q=80&w=900&auto=format&fit=crop">
+
+<div class="product-info">
+<h3>Herbal Health Care Kit</h3>
+<p>Natural immunity and wellness products.</p>
+<div class="price">₹899</div>
+<button class="btn">Buy Now</button>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- DELIVERY -->
+
+<section>
+
+<div class="delivery">
+
+<h2>Fast & Safe Delivery</h2>
+
+<p>
+Get fresh organic products delivered to your doorstep with secure packaging,
+same-day delivery services and premium customer support.
+We deliver healthy happiness every day.
+</p>
+
+<br>
+
+<button class="btn">Track Delivery</button>
+
+</div>
+
+</section>
+
+<!-- HEALTH CARE -->
+
+<section>
+
+<div class="section-title">
+<h2>Health Care Products</h2>
+<p>Natural wellness for healthy living</p>
+</div>
+
+<div class="health">
+
+<div class="health-box">
+<h3>Herbal Supplements</h3>
+<p>Natural vitamins and immunity boosters for daily health.</p>
+</div>
+
+<div class="health-box">
+<h3>Organic Skin Care</h3>
+<p>Healthy skin care made with herbal ingredients.</p>
+</div>
+
+<div class="health-box">
+<h3>Ayurvedic Oils</h3>
+<p>Premium massage oils and natural wellness therapies.</p>
+</div>
+
+<div class="health-box">
+<h3>Healthy Nutrition</h3>
+<p>Organic protein powders, seeds and wellness foods.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- TESTIMONIAL -->
+
+<section>
+
+<div class="testimonial">
+
+<h2>Eat Natural <span>Stay Healthy</span></h2>
+
+<p>
+Healthy organic food is the secret to a better lifestyle.
+Choose GreenLeaf for premium natural products and wellness care.
+</p>
+
+<br>
+
+<button class="btn">Explore More</button>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+© 2026 GreenLeaf Organic Store | Healthy Living Starts Here
+</footer>
+
+</body>
+</html>

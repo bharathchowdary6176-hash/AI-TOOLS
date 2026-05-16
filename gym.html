@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>POWER GYM FITNESS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0d0d0d;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:1000;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:800;
+    color:#ff2e63;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ff2e63;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1400&auto=format&fit=crop') center/cover;
+    display:flex;
+    align-items:center;
+    padding:0 8%;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.hero h1{
+    font-size:70px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#ff2e63;
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:30px;
+    color:#ddd;
+}
+
+.btn{
+    padding:15px 35px;
+    border:none;
+    background:#ff2e63;
+    color:white;
+    border-radius:40px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    background:#ff004c;
+}
+
+/* SECTION */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:45px;
+    color:#ff2e63;
+}
+
+.section-title p{
+    color:#bbb;
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.feature-box{
+    background:#161616;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    transition:0.4s;
+}
+
+.feature-box:hover{
+    transform:translateY(-10px);
+    background:#1f1f1f;
+}
+
+.feature-box h3{
+    margin:20px 0;
+    color:#ff2e63;
+}
+
+/* TRAINERS */
+
+.trainers{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.trainer-card{
+    background:#161616;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.trainer-card:hover{
+    transform:scale(1.03);
+}
+
+.trainer-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.trainer-info{
+    padding:20px;
+}
+
+.trainer-info h3{
+    color:#ff2e63;
+    margin-bottom:10px;
+}
+
+/* WORKOUT PLANS */
+
+.plan-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.plan{
+    background:#161616;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    transition:0.4s;
+}
+
+.plan:hover{
+    transform:translateY(-10px);
+}
+
+.plan h3{
+    color:#ff2e63;
+    font-size:30px;
+}
+
+.price{
+    font-size:45px;
+    margin:20px 0;
+}
+
+.plan ul{
+    list-style:none;
+    margin-bottom:30px;
+}
+
+.plan ul li{
+    padding:10px;
+    color:#ddd;
+}
+
+/* BMI */
+
+.bmi-box{
+    background:#161616;
+    padding:40px;
+    border-radius:20px;
+    max-width:600px;
+    margin:auto;
+    text-align:center;
+}
+
+.bmi-box input{
+    width:100%;
+    padding:15px;
+    margin:15px 0;
+    border:none;
+    border-radius:10px;
+    background:#222;
+    color:white;
+    font-size:16px;
+}
+
+.result{
+    margin-top:20px;
+    font-size:24px;
+    color:#ff2e63;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* TRACKER */
+
+.progress-section{
+    background:#111;
+    border-radius:25px;
+    padding:50px;
+}
+
+.progress-bar{
+    margin:30px 0;
+}
+
+.progress-bar h4{
+    margin-bottom:10px;
+}
+
+.bar{
+    width:100%;
+    height:18px;
+    background:#222;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    background:#ff2e63;
+}
+
+/* FACILITIES */
+
+.facilities{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.facility{
+    background:#161616;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+}
+
+/* MOTIVATION */
+
+.motivation{
+    text-align:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1400&auto=format&fit=crop') center/cover;
+    border-radius:25px;
+    padding:100px 40px;
+}
+
+.motivation h2{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.motivation span{
+    color:#ff2e63;
+}
+
+/* FOOTER */
+
+footer{
+    background:#000;
+    text-align:center;
+    padding:30px;
+    color:#aaa;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero h1{
+    font-size:45px;
+}
+
+nav ul{
+    display:none;
+}
+
+.motivation h2{
+    font-size:35px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">POWER GYM</div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Plans</a></li>
+        <li><a href="#">Trainers</a></li>
+        <li><a href="#">BMI</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>BUILD YOUR <span>DREAM BODY</span></h1>
+
+<p>
+Experience premium fitness training with modern workout gadgets,
+AC rooms, professional trainers, healthy ambience, and motivational workouts.
+Transform your body with POWER GYM.
+</p>
+
+<button class="btn">Join Now</button>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section>
+
+<div class="section-title">
+<h2>Why Choose Us</h2>
+<p>Best fitness experience with premium facilities</p>
+</div>
+
+<div class="features">
+
+<div class="feature-box">
+<h3>Modern Workout Gadgets</h3>
+<p>Advanced gym equipment for strength, cardio and bodybuilding workouts.</p>
+</div>
+
+<div class="feature-box">
+<h3>Professional Coaches</h3>
+<p>Certified fitness trainers and nutrition experts for full body transformation.</p>
+</div>
+
+<div class="feature-box">
+<h3>AC Premium Rooms</h3>
+<p>Luxury air-conditioned workout halls with comfortable ambience.</p>
+</div>
+
+<div class="feature-box">
+<h3>Fitness Tracking</h3>
+<p>Track workouts, calories, body goals and gym progress in real time.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- TRAINERS -->
+
+<section>
+
+<div class="section-title">
+<h2>Fitness Coaches</h2>
+<p>Meet our professional trainers</p>
+</div>
+
+<div class="trainers">
+
+<div class="trainer-card">
+<img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=800&auto=format&fit=crop">
+<div class="trainer-info">
+<h3>David Warrior</h3>
+<p>Strength & Muscle Coach</p>
+</div>
+</div>
+
+<div class="trainer-card">
+<img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop">
+<div class="trainer-info">
+<h3>Sarah Fit</h3>
+<p>Cardio & Fat Loss Expert</p>
+</div>
+</div>
+
+<div class="trainer-card">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop">
+<div class="trainer-info">
+<h3>Mike Power</h3>
+<p>Bodybuilding Trainer</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- WORKOUT PLANS -->
+
+<section>
+
+<div class="section-title">
+<h2>Workout Plans</h2>
+<p>Choose your fitness journey</p>
+</div>
+
+<div class="plan-container">
+
+<div class="plan">
+<h3>Basic</h3>
+<div class="price">₹999</div>
+
+<ul>
+<li>Gym Access</li>
+<li>Cardio Section</li>
+<li>Locker Facility</li>
+<li>Fitness Guidance</li>
+</ul>
+
+<button class="btn">Select Plan</button>
+</div>
+
+<div class="plan">
+<h3>Premium</h3>
+<div class="price">₹1999</div>
+
+<ul>
+<li>Personal Trainer</li>
+<li>Diet Plans</li>
+<li>Body Analysis</li>
+<li>Workout Tracking</li>
+</ul>
+
+<button class="btn">Select Plan</button>
+</div>
+
+<div class="plan">
+<h3>Elite</h3>
+<div class="price">₹3999</div>
+
+<ul>
+<li>VIP Lounge</li>
+<li>AC Training Room</li>
+<li>Private Coaching</li>
+<li>Complete Transformation</li>
+</ul>
+
+<button class="btn">Select Plan</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- BMI CALCULATOR -->
+
+<section>
+
+<div class="section-title">
+<h2>BMI Calculator</h2>
+<p>Calculate your body mass index</p>
+</div>
+
+<div class="bmi-box">
+
+<input type="number" id="height" placeholder="Enter Height (cm)">
+<input type="number" id="weight" placeholder="Enter Weight (kg)">
+
+<button class="btn" onclick="calculateBMI()">Calculate BMI</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+</section>
+
+<!-- PROGRESS TRACKER -->
+
+<section>
+
+<div class="section-title">
+<h2>Progress Tracker</h2>
+<p>Track your fitness transformation</p>
+</div>
+
+<div class="progress-section">
+
+<div class="progress-bar">
+<h4>Weight Loss</h4>
+<div class="bar">
+<div class="fill" style="width:85%"></div>
+</div>
+</div>
+
+<div class="progress-bar">
+<h4>Muscle Gain</h4>
+<div class="bar">
+<div class="fill" style="width:70%"></div>
+</div>
+</div>
+
+<div class="progress-bar">
+<h4>Cardio Fitness</h4>
+<div class="bar">
+<div class="fill" style="width:90%"></div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section>
+
+<div class="section-title">
+<h2>Fitness Gallery</h2>
+<p>Experience our premium ambience</p>
+</div>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=900&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=900&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=900&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=900&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<!-- FACILITIES -->
+
+<section>
+
+<div class="section-title">
+<h2>Premium Facilities</h2>
+<p>Luxury fitness experience</p>
+</div>
+
+<div class="facilities">
+
+<div class="facility">
+<h3>Steam Bath</h3>
+<p>Relax your muscles after intense workouts.</p>
+</div>
+
+<div class="facility">
+<h3>AC Workout Hall</h3>
+<p>Comfortable premium air-conditioned environment.</p>
+</div>
+
+<div class="facility">
+<h3>Healthy Juice Bar</h3>
+<p>Protein shakes and healthy energy drinks available.</p>
+</div>
+
+<div class="facility">
+<h3>Luxury Ambience</h3>
+<p>Modern lighting, music system and aesthetic interiors.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- MOTIVATION -->
+
+<section>
+
+<div class="motivation">
+
+<h2>
+NO PAIN <span>NO GAIN</span>
+</h2>
+
+<p>
+Push harder today if you want a different tomorrow.
+Your transformation starts now.
+</p>
+
+<br>
+
+<button class="btn">Start Transformation</button>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+© 2026 POWER GYM FITNESS WEBSITE | Designed with Modern UI
+</footer>
+
+<script>
+
+function calculateBMI(){
+
+let height = document.getElementById("height").value;
+let weight = document.getElementById("weight").value;
+
+height = height / 100;
+
+let bmi = weight / (height * height);
+
+let result = "";
+
+if(bmi < 18.5){
+    result = "Underweight";
+}
+else if(bmi >= 18.5 && bmi < 24.9){
+    result = "Normal Weight";
+}
+else if(bmi >= 25 && bmi < 29.9){
+    result = "Overweight";
+}
+else{
+    result = "Obese";
+}
+
+document.getElementById("result").innerHTML =
+"Your BMI is " + bmi.toFixed(1) + " (" + result + ")";
+
+}
+
+</script>
+
+</body>
+</html>

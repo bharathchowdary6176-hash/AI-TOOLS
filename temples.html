@@ -1,0 +1,482 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tirumala & Richest Temples of the World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#fffdf6;
+    color:#222;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#6b0f1a;
+    position:fixed;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:#ffd700;
+    font-size:32px;
+    font-weight:800;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ffd700;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1514222134-b57cbb8ce073?q=80&w=1400&auto=format&fit=crop') center/cover;
+    display:flex;
+    align-items:center;
+    padding:0 8%;
+    color:white;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.hero h1{
+    font-size:70px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#ffd700;
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:#ffd700;
+    color:#6b0f1a;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* GENERAL */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:48px;
+    color:#6b0f1a;
+}
+
+.section-title p{
+    color:#666;
+}
+
+/* TEMPLE SECTION */
+
+.temple-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+.temple-card{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.12);
+    transition:0.4s;
+}
+
+.temple-card:hover{
+    transform:translateY(-10px);
+}
+
+.temple-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.temple-info{
+    padding:25px;
+}
+
+.temple-info h3{
+    color:#6b0f1a;
+    margin-bottom:15px;
+}
+
+.temple-info p{
+    line-height:1.8;
+    color:#555;
+}
+
+.facility{
+    margin-top:20px;
+    background:#fff3bf;
+    padding:15px;
+    border-radius:15px;
+}
+
+/* FACILITIES */
+
+.facilities{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.facility-box{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.facility-box:hover{
+    transform:scale(1.04);
+}
+
+.facility-box h3{
+    color:#6b0f1a;
+    margin:20px 0;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* RICHEST SECTION */
+
+.richest{
+    background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1400&auto=format&fit=crop') center/cover;
+    border-radius:30px;
+    padding:100px 40px;
+    text-align:center;
+    color:white;
+}
+
+.richest h2{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.richest span{
+    color:#ffd700;
+}
+
+.richest p{
+    max-width:900px;
+    margin:auto;
+    line-height:1.9;
+}
+
+/* FOOTER */
+
+footer{
+    background:#6b0f1a;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero h1{
+    font-size:45px;
+}
+
+nav ul{
+    display:none;
+}
+
+.richest h2{
+    font-size:35px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">DIVINE TIRUMALA</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Temple</a></li>
+<li><a href="#">Facilities</a></li>
+<li><a href="#">Gallery</a></li>
+<li><a href="#">Richest Temples</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>THE DIVINE <span>TIRUMALA</span> EXPERIENCE</h1>
+
+<p>
+Explore Tirumala Tirupati Temple — one of the richest and most visited temples in the world.
+Discover divine architecture, spiritual atmosphere, premium pilgrim facilities,
+prasadam services and sacred temple traditions.
+</p>
+
+<button class="btn">Explore Temple</button>
+
+</div>
+
+</section>
+
+<!-- TEMPLE DETAILS -->
+
+<section>
+
+<div class="section-title">
+<h2>Tirumala Tirupati Temple</h2>
+<p>India's most famous spiritual destination</p>
+</div>
+
+<div class="temple-container">
+
+<div class="temple-card">
+
+<img src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?q=80&w=900&auto=format&fit=crop">
+
+<div class="temple-info">
+
+<h3>Lord Venkateswara Temple</h3>
+
+<p>
+Located in Andhra Pradesh, Tirumala Tirupati Temple is dedicated to
+Lord Venkateswara Swamy. Millions of devotees visit every year seeking blessings.
+The temple is famous for its spiritual ambience, laddoo prasadam and grand architecture.
+</p>
+
+<div class="facility">
+<b>Facilities:</b><br><br>
+• Free Annadanam Meals<br>
+• VIP Darshan Services<br>
+• Pilgrim Accommodation<br>
+• Electric Bus Transport<br>
+• Online Ticket Booking<br>
+• Medical Centers & Security
+</div>
+
+</div>
+
+</div>
+
+<div class="temple-card">
+
+<img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=900&auto=format&fit=crop">
+
+<div class="temple-info">
+
+<h3>Richest Temple Details</h3>
+
+<p>
+Tirumala Tirupati Temple is one of the richest temples in the world.
+The temple receives huge donations in gold, money and jewelry from devotees worldwide.
+Its spiritual and charitable activities support millions of pilgrims annually.
+</p>
+
+<div class="facility">
+<b>Temple Specialities:</b><br><br>
+• World's Richest Hindu Temples<br>
+• Massive Gold Donations<br>
+• Famous Tirupati Laddoo<br>
+• Daily Lakhs of Visitors<br>
+• Spiritual & Cultural Heritage
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FACILITIES -->
+
+<section>
+
+<div class="section-title">
+<h2>Temple Facilities</h2>
+<p>Premium services for devotees</p>
+</div>
+
+<div class="facilities">
+
+<div class="facility-box">
+<h3>Accommodation</h3>
+<p>Luxury cottages, guest houses and dormitories for pilgrims.</p>
+</div>
+
+<div class="facility-box">
+<h3>Free Food Service</h3>
+<p>Daily free meals and prasadam distribution for devotees.</p>
+</div>
+
+<div class="facility-box">
+<h3>Medical Services</h3>
+<p>Hospitals, emergency healthcare and medical assistance.</p>
+</div>
+
+<div class="facility-box">
+<h3>Transport Facilities</h3>
+<p>Electric buses, parking areas and transportation services.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section>
+
+<div class="section-title">
+<h2>Tirumala Gallery</h2>
+<p>Divine temple ambience and spiritual beauty</p>
+</div>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?q=80&w=900&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=900&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1583391733956-6c78276477e1?q=80&w=900&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?q=80&w=900&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?q=80&w=900&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?q=80&w=900&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<!-- RICHEST TEMPLES -->
+
+<section>
+
+<div class="richest">
+
+<h2>WORLD'S <span>RICHEST TEMPLES</span></h2>
+
+<p>
+Tirumala Tirupati Temple and Padmanabhaswamy Temple are among the richest temples in the world.
+These sacred temples are globally respected for their spiritual importance,
+gold treasures, historical value and massive charitable services.
+Millions of devotees visit every year to experience divine blessings and peaceful ambience.
+</p>
+
+<br>
+
+<button class="btn">Plan Your Visit</button>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+© 2026 DIVINE TIRUMALA TEMPLE WEBSITE | Spiritual Heritage of India
+</footer>
+
+</body>
+</html>
